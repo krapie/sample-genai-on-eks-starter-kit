@@ -40,7 +40,14 @@ export async function install() {
   };
   for (const [key, value] of Object.entries(config["llm-model"])) {
     integration["llm-model"][key] = {};
-    if (key !== "ollama") {
+    if (key === "llm-d") {
+      try {
+        const result = await $`kubectl get gateway llm-d-gateway -n llm-d --ignore-not-found`;
+        if (result.stdout.includes("llm-d-gateway")) {
+          integration["llm-model"]["llm-d"]["enabled"] = true;
+        }
+      } catch {}
+    } else if (key !== "ollama") {
       for (const model of value.models) {
         if (model.deploy) {
           const result = await $`kubectl get pod -n ${key} -l app=${model.name} --ignore-not-found`;

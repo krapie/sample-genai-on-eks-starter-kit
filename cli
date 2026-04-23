@@ -266,7 +266,7 @@ async function addItemsCommands(itemCategories, ITEMS_DIR, itemsKey, itemKey) {
             process.exit(1);
           }
         });
-      if ((categoryDir === "llm-model" && itemDir !== "ollama") || categoryDir === "embedding-model") {
+      if (((categoryDir === "llm-model" && itemDir !== "ollama" && itemDir !== "llm-d") || categoryDir === "embedding-model") && config[categoryDir]?.[itemDir]?.models?.length > 0) {
         const { models } = config[categoryDir][itemDir];
         itemCommand
           .command("configure-models")

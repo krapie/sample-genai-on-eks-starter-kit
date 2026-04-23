@@ -13,4 +13,8 @@ module "eks_{{{EKS_MODE}}}_mode" {
   gpu_nodepool_instance_family = var.gpu_nodepool_instance_family
   enable_nginx                 = var.enable_nginx
   enable_lws                   = var.enable_lws
+  enable_llm_d                 = var.enable_llm_d
+  hf_token                     = var.hf_token
+  llm_d_gpu_instance_type      = var.llm_d_gpu_instance_type
+  llm_d_gpu_node_count         = var.llm_d_gpu_node_count
 }

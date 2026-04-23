@@ -139,6 +139,14 @@ proxy_config:
         api_key: fake-key
         api_base: http://{{@key}}.vllm:8000/v1
     {{/each}}
+    # llm-d Models (EPP + P/D via Istio Gateway)
+    {{#if integration.llm-model.llm-d.enabled}}
+    - model_name: llm-d/qwen3-32b-fp8
+      litellm_params:
+        model: openai/llm-d/qwen3-32b-fp8
+        api_key: fake-key
+        api_base: http://llm-d-gateway-istio.llm-d.svc.cluster.local:80/v1
+    {{/if}}
     # SGlang Models
     {{#each integration.llm-model.sglang}}
     - model_name: sglang/{{@key}}

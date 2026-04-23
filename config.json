@@ -2,6 +2,7 @@
   "demo": {
     "components": [
       { "category": "llm-model", "component": "vllm" },
+      { "category": "llm-model", "component": "llm-d" },
       { "category": "o11y", "component": "langfuse" },
       { "category": "gui-app", "component": "openwebui" },
       { "category": "vector-database", "component": "qdrant" },
@@ -36,6 +37,11 @@
         { "name": "llama-4-scout-17b-16e-instruct-fp8", "deploy": false },
         { "name": "deepseek-r1-qwen3-8b-neuron", "deploy": false },
         { "name": "qwen3-8b-neuron", "deploy": false }
+      ]
+    },
+    "llm-d": {
+      "models": [
+        { "name": "qwen3-32b-fp8", "deploy": true }
       ]
     },
     "sglang": {

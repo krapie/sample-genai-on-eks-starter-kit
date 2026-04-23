@@ -25,6 +25,7 @@
       "name": "LLM Model",
       "components": [
         { "dir": "vllm", "name": "vLLM" },
+        { "dir": "llm-d", "name": "llm-d (EPP + P/D)" },
         { "dir": "sglang", "name": "SGLang" },
         { "dir": "tgi", "name": "TGI" },
         { "dir": "ollama", "name": "Ollama" }

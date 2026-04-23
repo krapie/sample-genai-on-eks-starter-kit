@@ -17,6 +17,24 @@ variable "enable_lws" {
   default = true
 }
 
+variable "enable_llm_d" {
+  type    = bool
+  default = false
+}
+variable "hf_token" {
+  type      = string
+  sensitive = true
+  default   = ""
+}
+variable "llm_d_gpu_instance_type" {
+  type    = string
+  default = "g6e.48xlarge"
+}
+variable "llm_d_gpu_node_count" {
+  type    = number
+  default = 1
+}
+
 terraform {
   required_version = ">= 1.5"
 

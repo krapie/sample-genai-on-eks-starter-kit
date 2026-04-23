@@ -42,6 +42,31 @@ variable "enable_lws" {
   default = true
 }
 
+variable "enable_llm_d" {
+  description = "Enable llm-d inference stack (Istio + Gateway API + EPP + P/D disaggregation)"
+  type        = bool
+  default     = false
+}
+
+variable "hf_token" {
+  description = "HuggingFace token for gated model access (required when enable_llm_d = true)"
+  type        = string
+  sensitive   = true
+  default     = ""
+}
+
+variable "llm_d_gpu_instance_type" {
+  description = "GPU instance type for llm-d EFA nodes (must support EFA)"
+  type        = string
+  default     = "g6e.48xlarge"
+}
+
+variable "llm_d_gpu_node_count" {
+  description = "Number of GPU nodes for llm-d P/D disaggregation"
+  type        = number
+  default     = 1
+}
+
 variable "enable_ecr_pull_through_cache" {
   description = "Enable ECR pull through cache for Docker Hub and GitHub Container Registry images"
   type        = bool

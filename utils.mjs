@@ -240,7 +240,14 @@ const terraform = (function () {
     try {
       cd(TERRAFORM_DIR);
       await $`mkdir -p workspaces/${REGION}`;
+      const { ENABLE_LLM_D, LLM_D_GPU_INSTANCE_TYPE, LLM_D_GPU_NODE_COUNT, HF_TOKEN: HF_TOKEN_ENV } = process.env;
       let content = `region = "${REGION}"\n` + `name = "${EKS_CLUSTER_NAME}"\n` + `domain = "${DOMAIN}"\n`;
+      if (ENABLE_LLM_D === "true") {
+        content += `enable_llm_d = true\n`;
+        content += `hf_token = "${HF_TOKEN_ENV || ""}"\n`;
+        if (LLM_D_GPU_INSTANCE_TYPE) content += `llm_d_gpu_instance_type = "${LLM_D_GPU_INSTANCE_TYPE}"\n`;
+        if (LLM_D_GPU_NODE_COUNT) content += `llm_d_gpu_node_count = ${LLM_D_GPU_NODE_COUNT}\n`;
+      }
       const addVars = (vars) => {
         for (const [key, value] of Object.entries(vars)) {
           if (Array.isArray(value)) {
